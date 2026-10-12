@@ -3,10 +3,22 @@ import Layout from "../layouts/Layout.astro";
 
 const projects = [
   {
-    name: "lungseq-analyzer",
-    description: "Browser-based lung cancer genomics analysis powered by WebAssembly. Runs locally, your data never leaves your device.",
-    tech: ["JavaScript", "Vue", "WebAssembly"],
-    url: "https://github.com/Pogo-Bash/lungseq-analyzer",
+    name: "rvwasm",
+    description: "KDE Plasma 6 on Debian riscv64, running entirely in a browser tab. Linux compiled to WebAssembly, my own riscv64 to Wasm JIT, a native Wasm Plasma shell, and the GPU, video decoder and sound passed through to the browser. Live at plasmaontheweb.com.",
+    tech: ["WebAssembly", "C", "JavaScript", "Qt / KDE"],
+    url: "https://plasmaontheweb.com",
+  },
+  {
+    name: "codonsplice",
+    description: "SpliceQL, a SQL-like query language over genomic files, and CodonSplice, the engine that runs it: lexer, parser, bytecode compiler and stack VM, calling variants and coverage straight from BAM/VCF. Natively, embedded, or in the browser. My first deep dive into building a real DSL.",
+    tech: ["Rust", "WebAssembly", "DSL", "Genomics"],
+    url: "https://github.com/Pogo-Bash/codonsplice",
+  },
+  {
+    name: "cnvlens",
+    description: "Browser-based copy number variation caller for BAM files, powered by WebAssembly. Runs locally, your data never leaves your device. The genomics core CodonSplice runs on.",
+    tech: ["Rust", "WebAssembly", "Vue"],
+    url: "https://github.com/Pogo-Bash/cnvlens",
   },
   {
     name: "webP2P",
@@ -25,18 +37,6 @@ const projects = [
     description: "Encrypted interface for Home Access Center. Check your grades without your school's garbage UI.",
     tech: ["Vue", "TypeScript", "HTML"],
     url: "https://github.com/Pogo-Bash/HACwrapper",
-  },
-  {
-    name: "OhioValues",
-    description: "Look up skin values for Roblox Ohio. Vue frontend with a Python scraper backend.",
-    tech: ["Vue", "Python", "CSS"],
-    url: "https://github.com/Pogo-Bash/OhioValues",
-  },
-  {
-    name: "ochin-pakhi",
-    description: "Website for the Bengali music band Ochin Pakhi.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    url: "https://github.com/Pogo-Bash/ochin-pakhi",
   },
 ];
 ---
