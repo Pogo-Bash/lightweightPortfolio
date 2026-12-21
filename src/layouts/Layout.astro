@@ -1,4 +1,6 @@
 ---
+import Mocha from "../components/Mocha.astro";
+
 interface Props {
   title: string;
   description?: string;
@@ -125,7 +127,7 @@ const frames = [
       </div>
     </footer>
 
-    <script src="/neko.js?v=3" data-autostart is:inline></script>
+    <Mocha />
   </body>
 </html>
 

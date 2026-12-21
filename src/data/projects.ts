@@ -217,9 +217,3 @@ INTO vcf "egfr.vcf"`,
 
 export const byId = (id: string) => projects.find((p) => p.id === id);
 
-// What's on the bench right now (home page). Keep it short and true.
-export const now: { what: string; note: string }[] = [
-  { what: "rvwasm", note: "memory protection for the riscv jit, so programs can fork for real" },
-  { what: "codonsplice", note: "more of the common path, each op checked against a reference tool" },
-  { what: "this site", note: "rebuilt it, desk and all, in blender" },
-];

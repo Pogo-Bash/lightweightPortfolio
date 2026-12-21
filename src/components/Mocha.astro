@@ -1,0 +1,149 @@
+---
+// mocha: the clay cat from the desk, chasing the cursor. Frames are rendered in Blender
+// (art/mocha/build_mocha.py → public/art/mocha-sheet.{avif,webp}): 4 columns x 11 rows of 96 px frames,
+// shown at 48 px.
+//   rows 0-7  run N, NE, E, SE, S, SW, W, NW (4 frames each)
+//   row 8     sit, blink, yawn, alert
+//   row 9     groom 1, groom 2, scratch 1, scratch 2
+//   row 10    sleep 1, sleep 2, stretch, land
+// Not shown on touch screens, or with reduced motion. Off until the sheet exists.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { v } from "../data/art";
+
+const has = existsSync(join(process.cwd(), "public/art/mocha-sheet.webp"));
+---
+
+{has && (
+  <div
+    id="mocha"
+    aria-hidden="true"
+    style={`--sheet-avif:url(/art/mocha-sheet.avif${v});--sheet-webp:url(/art/mocha-sheet.webp${v})`}
+  ></div>
+)}
+
+<style>
+  #mocha {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    z-index: 45;
+    pointer-events: none;
+    display: none;
+    background-image: var(--sheet-webp);
+    background-image: image-set(var(--sheet-avif) type("image/avif"), var(--sheet-webp) type("image/webp"));
+    background-size: 192px 528px;
+    background-repeat: no-repeat;
+    will-change: transform;
+    transition: transform 0.11s linear;
+  }
+  #mocha.on {
+    display: block;
+  }
+</style>
+
+<script>
+  const el = document.getElementById("mocha");
+  const ok =
+    el &&
+    matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (el && ok) {
+    const SIZE = 48;
+    const SPEED = 13; // px per tick
+    const TICK = 110; // ms
+    const NEAR = 30; // stop this close to the cursor
+    const KEY = "mocha-pos";
+
+    // frame lookup: [row, col]
+    const F = {
+      sit: [8, 0], blink: [8, 1], yawn: [8, 2], alert: [8, 3],
+      groom1: [9, 0], groom2: [9, 1], scratch1: [9, 2], scratch2: [9, 3],
+      sleep1: [10, 0], sleep2: [10, 1], stretch: [10, 2], land: [10, 3],
+    } as const;
+    type Frame = keyof typeof F;
+
+    // start where mocha was on the last page, else asleep in the bottom-left corner
+    let x = 56, y = innerHeight - 40;
+    let asleep = true;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      if (saved) { x = saved.x; y = saved.y; asleep = saved.asleep; }
+    } catch {}
+    let mx = x, my = y; // the cursor; starts on top of the cat so it stays put until it moves
+    let state: "idle" | "alert" | "run" | "land" | "groom" | "scratch" | "yawn" | "sleep" = asleep ? "sleep" : "idle";
+    let t = 0; // ticks in the current state
+    let idle = asleep ? 200 : 0; // ticks spent near the cursor
+    let step = 0;
+
+    const set = (s: typeof state) => { if (state !== s) { state = s; t = 0; } };
+    const draw = (row: number, col: number) => {
+      el.style.backgroundPosition = `${-col * SIZE}px ${-row * SIZE}px`;
+      el.style.transform = `translate(${Math.round(x - SIZE / 2)}px, ${Math.round(y - SIZE + 6)}px)`;
+    };
+    const show = (f: Frame) => draw(F[f][0], F[f][1]);
+
+    addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    addEventListener("resize", () => {
+      x = Math.min(Math.max(x, SIZE / 2), innerWidth - SIZE / 2);
+      y = Math.min(Math.max(y, SIZE), innerHeight);
+    });
+    addEventListener("pagehide", () => {
+      try { sessionStorage.setItem(KEY, JSON.stringify({ x, y, asleep: state === "sleep" })); } catch {}
+    });
+
+    const tick = () => {
+      t++;
+      const dx = mx - x, dy = my - y;
+      const dist = Math.hypot(dx, dy);
+      const far = dist > NEAR + 12;
+
+      if (far && state !== "run") {
+        // wake up first, then go
+        if (state !== "alert") set("alert");
+        if (t < (idle > 60 ? 6 : 3)) return show("alert");
+        set("run");
+      }
+
+      if (state === "run") {
+        if (dist <= NEAR) { set("land"); idle = 0; return show("land"); }
+        const s = Math.min(SPEED, dist - NEAR);
+        x += (dx / dist) * s;
+        y += (dy / dist) * s;
+        // screen angle → one of 8 directions, row 0 = up, clockwise
+        const dir = (Math.round((Math.atan2(dx, -dy) * 180) / Math.PI / 45) + 8) % 8;
+        step = (step + 1) % 4;
+        return draw(dir, step);
+      }
+
+      // near the cursor
+      idle++;
+      if (state === "land") { if (t < 3) return show("land"); set("idle"); }
+      if (state === "groom") { if (t < 14) return show(t % 2 ? "groom1" : "groom2"); set("idle"); }
+      if (state === "scratch") { if (t < 12) return show(t % 2 ? "scratch1" : "scratch2"); set("idle"); }
+      if (state === "yawn") {
+        if (t < 6) return show("yawn");
+        if (t < 10) return show("stretch");
+        set("sleep");
+      }
+      if (state === "sleep") return show(Math.floor(t / 7) % 2 ? "sleep2" : "sleep1");
+      if (state === "alert") set("idle");
+
+      // idle: sit, blink now and then, groom or scratch, fall asleep after ~14 s
+      if (idle > 128) { set("yawn"); return show("yawn"); }
+      if (t > 30 && Math.random() < 0.04) { set(Math.random() < 0.6 ? "groom" : "scratch"); return show("sit"); }
+      return show(Math.random() < 0.06 ? "blink" : "sit");
+    };
+
+    el.classList.add("on");
+    tick();
+    let timer = setInterval(tick, TICK);
+    document.addEventListener("visibilitychange", () => {
+      clearInterval(timer);
+      if (!document.hidden) timer = setInterval(tick, TICK);
+    });
+  }
+</script>

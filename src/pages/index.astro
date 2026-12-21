@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Desk from "../components/Desk.astro";
 import ObjectArt from "../components/ObjectArt.astro";
-import { projects, now } from "../data/projects";
+import { projects } from "../data/projects";
 import { getCollection } from "astro:content";
 
 const featured = projects.filter((p) => p.featured);
@@ -42,24 +42,8 @@ const href = (p: (typeof projects)[number]) => (p.sections ? `/projects/${p.id}`
     </div>
   </section>
 
-  <!-- Now -->
-  <section class="mx-auto max-w-6xl px-6 py-16 md:py-20 grid gap-10 md:grid-cols-[14rem_1fr]">
-    <div>
-      <p class="kicker">now</p>
-      <p class="mt-3 font-display text-3xl text-text">on the bench</p>
-    </div>
-    <ul class="divide-y divide-surface0/80 border-y border-surface0/80">
-      {now.map((n) => (
-        <li class="grid gap-1 sm:grid-cols-[10rem_1fr] py-4">
-          <span class="font-mono text-sm text-mauve">{n.what}</span>
-          <span class="text-subtext1">{n.note}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
   <!-- About -->
-  <section class="mx-auto max-w-6xl px-6 pb-16 md:pb-20 grid gap-10 md:grid-cols-[14rem_1fr]">
+  <section class="mx-auto max-w-6xl px-6 py-16 md:py-20 grid gap-10 md:grid-cols-[14rem_1fr]">
     <div>
       <p class="kicker">about</p>
       <p class="mt-3 font-display text-3xl text-text">the person</p>

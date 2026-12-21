@@ -7,15 +7,15 @@ type Spot = { id: string; x: number; y: number; w: number; h: number; labelX?: n
 const desk = (Object.values(found)[0] ?? null) as { width: number; height: number; spots: Spot[] } | null;
 
 
-const info: Record<string, { label: string; sub: string; href?: string; ext?: boolean }> = {
-  rvwasm: { label: "rvwasm", sub: "linux in a browser tab", href: "/projects/rvwasm" },
-  codonsplice: { label: "codonsplice", sub: "an engine for genome queries", href: "/projects/codonsplice" },
-  spliceql: { label: "spliceql + cnvlens", sub: "the language, and what it's for", href: "/projects/spliceql" },
-  webp2p: { label: "webP2P", sub: "file sharing, no server", href: "/projects/webp2p" },
-  webacity: { label: "webacity-", sub: "audacity in the browser", href: "https://github.com/Pogo-Bash/webacity-", ext: true },
-  homelab: { label: "the homelab", sub: "it serves this page" },
-  monster: { label: "ultra rosa", sub: "load-bearing" },
-  neko: { label: "neko", sub: "the one chasing your cursor" },
+const info: Record<string, { label: string; href?: string; ext?: boolean }> = {
+  rvwasm: { label: "rvwasm", href: "/projects/rvwasm" },
+  codonsplice: { label: "codonsplice", href: "/projects/codonsplice" },
+  spliceql: { label: "spliceql + cnvlens", href: "/projects/spliceql" },
+  webp2p: { label: "webP2P", href: "/projects/webp2p" },
+  webacity: { label: "webacity-", href: "https://github.com/Pogo-Bash/webacity-", ext: true },
+  homelab: { label: "homelab" },
+  monster: { label: "ultra rosa" },
+  mocha: { label: "mocha" },
 };
 ---
 
@@ -50,7 +50,7 @@ const info: Record<string, { label: string; sub: string; href?: string; ext?: bo
             style={`left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%`}
             data-id={s.id}
             {...(i.href ? { href: i.href, ...(i.ext ? { target: "_blank", rel: "noopener" } : {}) } : { type: "button" })}
-            aria-label={`${i.label}: ${i.sub}`}
+            aria-label={i.label}
           >
             <picture class="hot">
               <source type="image/avif" srcset={`/art/hot-${s.id}.avif${v}`} />
@@ -58,7 +58,6 @@ const info: Record<string, { label: string; sub: string; href?: string; ext?: bo
             </picture>
             <span class="tag" aria-hidden="true">
               <span class="text-mauve">{i.label}</span>
-              <span class="text-overlay1"> — {i.sub}</span>
               {i.href && <span class="text-overlay0">{i.ext ? " ↗" : " →"}</span>}
             </span>
           </Tag>

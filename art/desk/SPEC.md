@@ -30,7 +30,7 @@ town (`~/dev/agencysetup/swaptic/art/town/build_town.py`): procedural, fixed see
 | `spliceql` | a chunky clay magnifying glass over a short striped chromosome, one band under the lens raised (a copy-number bump, mauve/peach), on an index card with a few raised code lines. Stands for SpliceQL and its use case cnvlens. Keep it apart from the petri dish | spliceql project |
 | `homelab` | a small server / mini PC box under or beside the desk with blinking LEDs | homelab post |
 | `monster` | an energy drink can, pink/rosewater (Monster Ultra Rosa vibe, no logo, no brand text) | none (easter egg) |
-| `neko` | a small white/rosewater clay cat asleep, curled on or next to a keyboard in front of the CRT | none (easter egg) |
+| `mocha` | a small white/rosewater clay cat asleep, curled on or next to a keyboard in front of the CRT | none (easter egg) |
 
 Also on the desk, not hotspots: a keyboard, the desk lamp, a mug, maybe a plant. Keep it uncluttered:
 every hotspot must be clearly readable as its own thing at 1280 px wide.
@@ -58,8 +58,8 @@ Script: `art/desk/build_desk.py` (Blender 5.x, `-b --factory-startup -P`, flags 
 4. **Object portraits** for project cards: `rvwasm`, `codonsplice`, `webp2p`, `webacity`, `spliceql`,
    each alone, transparent, three-quarter view, same lights, square 1200x1200, object filling ~75%.
    Web: `public/art/obj-<id>-{320,640}.{avif,webp}`.
-5. **404** `404.png` 1600x1000 RGBA: neko has knocked the little server off the desk edge: server lying
-   tipped over on the floor, a cable dangling from the desk, neko sitting on the desk edge looking down,
+5. **404** `404.png` 1600x1000 RGBA: mocha has knocked the little server off the desk edge: server lying
+   tipped over on the floor, a cable dangling from the desk, mocha sitting on the desk edge looking down,
    innocent. Web: `public/art/404-{800,1600}.{avif,webp}`.
 6. **OG image** `og.png` 1200x630 opaque: the hero framed on a crust (#11111b) background with soft
    mauve glow; no text (the page adds none). Web: `public/og.jpg` (quality 82).
