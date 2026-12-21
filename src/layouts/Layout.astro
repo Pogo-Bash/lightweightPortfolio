@@ -1,4 +1,9 @@
 ---
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/jetbrains-mono/index.css";
+import "../styles/global.css";
 import Mocha from "../components/Mocha.astro";
 
 interface Props {
@@ -150,7 +155,6 @@ const frames = [
 </script>
 
 <style is:global>
-  @import "../styles/global.css";
   .theme-sun { display: none; }
   [data-theme="latte"] .theme-sun { display: block; }
   [data-theme="latte"] .theme-moon { display: none; }
