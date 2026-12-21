@@ -19,18 +19,18 @@ const info: Record<string, { label: string; sub: string; href?: string; ext?: bo
 };
 ---
 
-<div class="stage relative mx-auto w-full max-w-[1500px]" data-desk>
+<div class="stage relative mx-auto w-full max-w-[1320px]" data-desk>
   <!-- glow the desk sits in -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-x-[-10%] top-[-10%] bottom-[-5%] -z-10 bg-[radial-gradient(ellipse_55%_50%_at_45%_55%,rgb(203_166_247/0.16),transparent_70%),radial-gradient(ellipse_30%_30%_at_70%_60%,rgb(250_179_135/0.10),transparent_70%)]"></div>
 
   {desk ? (
     <div class="relative" style={`aspect-ratio: ${desk.width} / ${desk.height}`}>
       <picture>
-        <source type="image/avif" srcset={`/art/desk-960.avif${v} 960w, /art/desk-1600.avif${v} 1600w, /art/desk-2560.avif${v} 2560w`} sizes="(min-width: 1500px) 1500px, 100vw" />
+        <source type="image/avif" srcset={`/art/desk-960.avif${v} 960w, /art/desk-1600.avif${v} 1600w, /art/desk-2560.avif${v} 2560w`} sizes="(min-width: 1320px) 1320px, 100vw" />
         <img
           src={`/art/desk-1600.webp${v}`}
           srcset={`/art/desk-960.webp${v} 960w, /art/desk-1600.webp${v} 1600w, /art/desk-2560.webp${v} 2560w`}
-          sizes="(min-width: 1500px) 1500px, 100vw"
+          sizes="(min-width: 1320px) 1320px, 100vw"
           width={desk.width}
           height={desk.height}
           alt="A toy-clay desk at night: a CRT showing KDE Plasma, a petri dish with a DNA strand and scissors, a magnifying glass over a chromosome, two paper cups on a string, a cassette, a little server, a pink can and a sleeping cat."
@@ -46,7 +46,7 @@ const info: Record<string, { label: string; sub: string; href?: string; ext?: bo
         const Tag = i.href ? "a" : "button";
         return (
           <Tag
-            class="spot group absolute"
+            class:list={["spot group absolute", s.y < 15 && "tag-low"]}
             style={`left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%`}
             data-id={s.id}
             {...(i.href ? { href: i.href, ...(i.ext ? { target: "_blank", rel: "noopener" } : {}) } : { type: "button" })}
@@ -114,6 +114,11 @@ const info: Record<string, { label: string; sub: string; href?: string; ext?: bo
     pointer-events: none;
     transition: opacity 0.2s ease, translate 0.25s ease;
     z-index: 5;
+  }
+  /* objects near the top of the render: label inside, under the object's top edge */
+  .tag-low .tag {
+    bottom: auto;
+    top: 18%;
   }
   .spot:hover .tag,
   .spot:focus-visible .tag,

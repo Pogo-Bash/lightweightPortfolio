@@ -11,15 +11,15 @@ const has = existsSync(join(process.cwd(), `public/art/404-1600.webp`));
   <section class="mx-auto max-w-5xl px-6 pt-12 pb-24 text-center">
     {has && (
       <picture>
-        <source type="image/avif" srcset={`/art/404-800.avif${v} 800w, /art/404-1600.avif${v} 1600w`} sizes="(min-width: 1024px) 960px, 100vw" />
+        <source type="image/avif" srcset={`/art/404-800.avif${v} 800w, /art/404-1600.avif${v} 1600w`} sizes="(min-width: 768px) 720px, 100vw" />
         <img
           src={`/art/404-1600.webp${v}`}
           srcset={`/art/404-800.webp${v} 800w, /art/404-1600.webp${v} 1600w`}
-          sizes="(min-width: 1024px) 960px, 100vw"
+          sizes="(min-width: 768px) 720px, 100vw"
           width="1600"
           height="1000"
           alt="The clay cat sits on the edge of the desk, looking down at the little server it knocked onto the floor."
-          class="mx-auto w-full max-w-[960px]"
+          class="mx-auto w-full max-w-[720px]"
         />
       </picture>
     )}

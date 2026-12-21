@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-art-tools",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only: converts the Blender desk masters (art/desk/out/) into the web files in public/art/ and public/og.jpg. Nothing here is served.",
+  "scripts": {
+    "convert": "node convert.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
