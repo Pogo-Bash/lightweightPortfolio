@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
   return posts.map((post) => ({
     params: { slug: post.slug },
     props: post,
@@ -14,29 +14,31 @@ const post = Astro.props;
 const { Content } = await post.render();
 ---
 
-<Layout title={`${post.data.title} — Swap`}>
-  <a href="/blog" class="text-sm text-overlay1 hover:text-mauve transition-colors mb-8 inline-block">
+<Layout title={`${post.data.title} — Swap`} description={post.data.description}>
+  <a href="/blog" class="font-mono text-sm text-overlay1 hover:text-mauve transition-colors mb-10 inline-block">
     &larr; back to blog
   </a>
 
   <article>
-    <time class="text-xs text-overlay0">
+    <time class="font-mono text-xs text-overlay0">
       {post.data.date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
     </time>
-    <h1 class="text-3xl font-bold text-text mt-2 mb-8">{post.data.title}</h1>
+    <h1 class="font-display text-5xl md:text-6xl leading-[1.02] text-text mt-3">{post.data.title}</h1>
+    <p class="mt-4 font-display italic text-xl text-subtext0 leading-snug">{post.data.description}</p>
+    <hr class="my-10 border-surface0" />
 
-    <div class="prose prose-invert prose-sm max-w-none
-      [&>p]:text-subtext1 [&>p]:leading-relaxed [&>p]:mb-4
-      [&>h2]:text-text [&>h2]:font-bold [&>h2]:text-lg [&>h2]:mt-8 [&>h2]:mb-3
-      [&>h3]:text-text [&>h3]:font-bold [&>h3]:mt-6 [&>h3]:mb-2
-      [&>ul]:text-subtext1 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-4
-      [&>ol]:text-subtext1 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-4
-      [&_:not(pre)>code]:text-mauve [&_:not(pre)>code]:bg-surface0/60 [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:rounded [&_:not(pre)>code]:text-[0.8125rem]
-      [&>pre]:relative [&>pre]:bg-mantle/70 [&>pre]:rounded-md [&>pre]:px-4 [&>pre]:py-3 [&>pre]:my-5 [&>pre]:overflow-x-auto [&>pre]:text-[0.8125rem] [&>pre]:leading-relaxed
-      [&>pre>code]:bg-transparent [&>pre>code]:p-0 [&>pre>code]:text-text
-      [&>blockquote]:border-l-2 [&>blockquote]:border-mauve [&>blockquote]:pl-4 [&>blockquote]:text-subtext0 [&>blockquote]:italic
-      [&>a]:text-mauve [&>a]:underline [&>a]:underline-offset-2 hover:[&>a]:text-lavender
-      [&>hr]:border-surface0 [&>hr]:my-8
+    <div class="post max-w-none text-[1.0625rem]
+      [&>p]:text-subtext1 [&>p]:leading-[1.75] [&>p]:mb-5
+      [&>h2]:font-display [&>h2]:text-text [&>h2]:text-3xl [&>h2]:mt-12 [&>h2]:mb-4
+      [&>h3]:text-text [&>h3]:font-semibold [&>h3]:text-lg [&>h3]:mt-8 [&>h3]:mb-2
+      [&>ul]:text-subtext1 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-5 [&>ul]:leading-[1.75] [&>ul]:marker:text-mauve
+      [&>ol]:text-subtext1 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-5 [&>ol]:leading-[1.75] [&>ol]:marker:text-mauve
+      [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-mauve [&_:not(pre)>code]:bg-surface0/60 [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:rounded [&_:not(pre)>code]:text-[0.8125rem]
+      [&>pre]:relative [&>pre]:font-mono [&>pre]:rounded-xl [&>pre]:border [&>pre]:border-surface0 [&>pre]:px-4 [&>pre]:py-3 [&>pre]:my-6 [&>pre]:overflow-x-auto [&>pre]:text-[0.8125rem] [&>pre]:leading-relaxed
+      [&>pre>code]:bg-transparent [&>pre>code]:p-0
+      [&>blockquote]:border-l-2 [&>blockquote]:border-mauve [&>blockquote]:pl-5 [&>blockquote]:my-6 [&>blockquote]:font-display [&>blockquote]:italic [&>blockquote]:text-xl [&>blockquote]:text-subtext0
+      [&_a]:text-mauve [&_a]:underline [&_a]:decoration-mauve/40 [&_a]:underline-offset-4 hover:[&_a]:decoration-mauve
+      [&>hr]:border-surface0 [&>hr]:my-10
       [&_strong]:text-text [&_strong]:font-semibold
       [&_em]:text-subtext0
     ">
@@ -61,9 +63,9 @@ const { Content } = await post.render();
     z-index: 2;
     padding: 0.15rem 0.5rem;
     font-size: 0.6875rem;
-    font-family: "JetBrains Mono", monospace;
-    color: #6c7086;
-    background: rgba(17, 17, 27, 0.85);
+    font-family: theme("fontFamily.mono");
+    color: rgb(var(--ctp-overlay0));
+    background: rgb(var(--ctp-crust) / 0.85);
     border: 1px solid transparent;
     border-radius: 0.25rem;
     cursor: pointer;
@@ -77,12 +79,12 @@ const { Content } = await post.render();
     opacity: 1;
   }
   .copy-btn:hover {
-    color: #cba6f7;
-    border-color: rgba(203, 166, 247, 0.4);
+    color: rgb(var(--ctp-mauve));
+    border-color: rgb(var(--ctp-mauve) / 0.4);
   }
   .copy-btn.copied {
-    color: #a6e3a1;
-    border-color: rgba(166, 227, 161, 0.4);
+    color: rgb(var(--ctp-green));
+    border-color: rgb(var(--ctp-green) / 0.4);
     opacity: 1;
   }
 
@@ -95,24 +97,24 @@ const { Content } = await post.render();
   }
   article th {
     text-align: left;
-    color: #cdd6f4;
+    color: rgb(var(--ctp-text));
     font-weight: 600;
     padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid #585b70;
-    background: rgba(30, 30, 46, 0.5);
+    border-bottom: 1px solid rgb(var(--ctp-surface2));
+    background: rgb(var(--ctp-base) / 0.5);
   }
   article td {
-    color: #a6adc8;
+    color: rgb(var(--ctp-subtext0));
     padding: 0.4rem 0.75rem;
-    border-bottom: 1px solid rgba(69, 71, 90, 0.4);
+    border-bottom: 1px solid rgb(var(--ctp-surface1) / 0.4);
     vertical-align: top;
   }
   article tr:hover td {
-    background: rgba(49, 50, 68, 0.3);
+    background: rgb(var(--ctp-surface0) / 0.3);
   }
   article td code, article th code {
-    color: #cba6f7;
-    background: rgba(49, 50, 68, 0.6);
+    color: rgb(var(--ctp-mauve));
+    background: rgb(var(--ctp-surface0) / 0.6);
     padding: 0.1rem 0.35rem;
     border-radius: 0.2rem;
     font-size: 0.75rem;
@@ -120,7 +122,7 @@ const { Content } = await post.render();
   .table-wrap {
     overflow-x: auto;
     margin: 1.25rem 0;
-    scrollbar-color: #585b70 transparent;
+    scrollbar-color: rgb(var(--ctp-surface2)) transparent;
   }
 </style>
 

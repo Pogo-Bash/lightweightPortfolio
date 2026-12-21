@@ -1,73 +1,42 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
-const projects = [
-  {
-    name: "rvwasm",
-    description: "KDE Plasma 6 on Debian riscv64, running entirely in a browser tab. Linux compiled to WebAssembly, my own riscv64 to Wasm JIT, a native Wasm Plasma shell, and the GPU, video decoder and sound passed through to the browser. Live at plasmaontheweb.com.",
-    tech: ["WebAssembly", "C", "JavaScript", "Qt / KDE"],
-    url: "https://plasmaontheweb.com",
-  },
-  {
-    name: "codonsplice",
-    description: "SpliceQL, a SQL-like query language over genomic files, and CodonSplice, the engine that runs it: lexer, parser, bytecode compiler and stack VM, calling variants and coverage straight from BAM/VCF. Natively, embedded, or in the browser. My first deep dive into building a real DSL.",
-    tech: ["Rust", "WebAssembly", "DSL", "Genomics"],
-    url: "https://github.com/Pogo-Bash/codonsplice",
-  },
-  {
-    name: "cnvlens",
-    description: "Browser-based copy number variation caller for BAM files, powered by WebAssembly. Runs locally, your data never leaves your device. The genomics core CodonSplice runs on.",
-    tech: ["Rust", "WebAssembly", "Vue"],
-    url: "https://github.com/Pogo-Bash/cnvlens",
-  },
-  {
-    name: "webP2P",
-    description: "P2P encrypted file sharing that leaves no trace. No server, no accounts, no cloud. Close your tabs and it's gone.",
-    tech: ["Vue", "TypeScript", "WebRTC"],
-    url: "https://github.com/Pogo-Bash/webP2P",
-  },
-  {
-    name: "webacity-",
-    description: "Audacity but in your browser. Multi-track editor with waveform viz and WebAssembly-powered audio effects.",
-    tech: ["JavaScript", "Vue", "C++", "WebAssembly"],
-    url: "https://github.com/Pogo-Bash/webacity-",
-  },
-  {
-    name: "HACwrapper",
-    description: "Encrypted interface for Home Access Center. Check your grades without your school's garbage UI.",
-    tech: ["Vue", "TypeScript", "HTML"],
-    url: "https://github.com/Pogo-Bash/HACwrapper",
-  },
-];
+import ObjectArt from "../components/ObjectArt.astro";
+import { projects } from "../data/projects";
 ---
 
-<Layout title="Projects — Swap">
-  <h1 class="text-2xl font-bold text-text mb-2">projects</h1>
-  <p class="text-subtext0 mb-10">stuff i've built or am building.</p>
+<Layout title="Projects — Swap" wide>
+  <div class="mx-auto max-w-6xl px-6 pt-16 pb-24">
+    <p class="kicker">projects</p>
+    <h1 class="mt-3 font-display text-6xl md:text-7xl text-text">stuff i've built<span class="text-mauve">.</span></h1>
+    <p class="mt-3 text-lg text-subtext1">or am still building. each one has a little clay version on the desk.</p>
 
-  <div class="space-y-6">
-    {projects.map((project) => (
-      <a
-        href={project.url}
-        target="_blank"
-        rel="noopener"
-        class="block p-5 border border-surface0 rounded-lg hover:border-mauve/40 transition-all duration-200 group"
-      >
-        <div class="flex items-start justify-between mb-2">
-          <h2 class="font-bold text-text group-hover:text-mauve transition-colors">
-            {project.name}
-          </h2>
-          <svg class="w-4 h-4 text-overlay0 group-hover:text-mauve transition-colors mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
-          </svg>
-        </div>
-        <p class="text-sm text-subtext0 mb-3">{project.description}</p>
-        <div class="flex gap-2">
-          {project.tech.map((t) => (
-            <span class="text-xs px-2 py-0.5 rounded bg-surface0 text-subtext0">{t}</span>
-          ))}
-        </div>
-      </a>
-    ))}
+    <div class="mt-14 grid gap-5">
+      {projects.map((p, i) => {
+        const internal = !!p.sections;
+        return (
+          <a
+            href={internal ? `/projects/${p.id}` : p.url}
+            {...(internal ? {} : { target: "_blank", rel: "noopener" })}
+            class="group grid gap-6 sm:grid-cols-[9rem_1fr] md:grid-cols-[11rem_1fr_auto] items-center rounded-3xl border border-surface0 bg-base/40 p-6 md:p-8 transition-all duration-300 hover:border-mauve/40 hover:bg-base/70"
+          >
+            <div class="w-32 md:w-40 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-3deg]">
+              <ObjectArt id={p.id} name={p.name} sizes="160px" eager={i < 2} />
+            </div>
+            <div>
+              <p class="font-mono text-xs text-overlay0">{String(i + 1).padStart(2, "0")}</p>
+              <h2 class="font-display text-4xl text-text group-hover:text-mauve transition-colors">{p.name}</h2>
+              <p class="font-display italic text-lg text-subtext0">{p.tagline}</p>
+              <p class="mt-3 text-subtext1 leading-relaxed max-w-2xl">{p.description}</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {p.tech.map((t) => <span class="chip">{t}</span>)}
+              </div>
+            </div>
+            <span class="hidden md:block font-mono text-sm text-overlay1 group-hover:text-mauve transition-colors whitespace-nowrap">
+              {internal ? "details →" : `${p.urlLabel} ↗`}
+            </span>
+          </a>
+        );
+      })}
+    </div>
   </div>
 </Layout>

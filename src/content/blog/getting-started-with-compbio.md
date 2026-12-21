@@ -1,4 +1,5 @@
 ---
+draft: true # placeholder text: write it, then remove this line
 title: "Lorem Ipsum Dolor Sit Amet"
 description: "Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
 date: 2026-03-10

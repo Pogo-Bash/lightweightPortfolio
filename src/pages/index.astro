@@ -1,23 +1,70 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Desk from "../components/Desk.astro";
+import ObjectArt from "../components/ObjectArt.astro";
+import { projects, now } from "../data/projects";
+import { getCollection } from "astro:content";
+
+const featured = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+const href = (p: (typeof projects)[number]) => (p.sections ? `/projects/${p.id}` : p.url);
 ---
 
-<Layout title="Swap">
-  <!-- Intro -->
-  <section class="mb-16">
-    <h1 class="text-3xl font-bold text-text mb-2">
-      hey, i'm <span class="text-mauve">swap</span>
-    </h1>
-    <p class="text-subtext0 leading-relaxed">
-      full-stack developer interested in computational biology.
-      i like building things that are useful and breaking things that aren't.
-    </p>
+<Layout title="Swap" wide>
+  <!-- Hero -->
+  <section class="relative overflow-hidden dots">
+    <div class="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
+      <p class="kicker mb-5">hello, world</p>
+      <h1 class="font-display text-[clamp(3.25rem,9vw,7.5rem)] leading-[0.92] tracking-[-0.01em] text-text">
+        hey, i'm <em class="text-mauve">swap</em>.
+      </h1>
+      <div class="mt-6 grid gap-6 md:grid-cols-[minmax(0,34rem)_1fr] md:items-end">
+        <p class="text-lg md:text-xl leading-relaxed text-subtext1">
+          full-stack developer interested in computational biology. i like building things that are useful
+          and breaking things that aren't.
+        </p>
+        <p class="font-mono text-xs text-overlay1 md:text-right">
+          <span class="text-green">●</span> currently: linux in a browser tab, and genomes in sql
+        </p>
+      </div>
+    </div>
+
+    <div class="relative mt-6 md:-mt-4 px-2">
+      <Desk />
+      <p class="mt-1 mb-10 text-center font-mono text-[0.6875rem] text-overlay0">
+        <span class="hidden md:inline">hover the desk — everything on it is something i built</span>
+        <span class="md:hidden">tap the desk — everything on it is something i built</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Now -->
+  <section class="mx-auto max-w-6xl px-6 py-16 md:py-20 grid gap-10 md:grid-cols-[14rem_1fr]">
+    <div>
+      <p class="kicker">now</p>
+      <p class="mt-3 font-display text-3xl text-text">on the bench</p>
+    </div>
+    <ul class="divide-y divide-surface0/80 border-y border-surface0/80">
+      {now.map((n) => (
+        <li class="grid gap-1 sm:grid-cols-[10rem_1fr] py-4">
+          <span class="font-mono text-sm text-mauve">{n.what}</span>
+          <span class="text-subtext1">{n.note}</span>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <!-- About -->
-  <section class="mb-16">
-    <h2 class="text-sm font-bold text-overlay1 uppercase tracking-widest mb-4">about</h2>
-    <div class="space-y-3 text-subtext1 leading-relaxed">
+  <section class="mx-auto max-w-6xl px-6 pb-16 md:pb-20 grid gap-10 md:grid-cols-[14rem_1fr]">
+    <div>
+      <p class="kicker">about</p>
+      <p class="mt-3 font-display text-3xl text-text">the person</p>
+    </div>
+    <div class="max-w-2xl space-y-4 text-lg leading-relaxed text-subtext1">
       <p>
         i work across the stack — from frontend to infrastructure. currently exploring the
         intersection of software engineering and computational biology.
@@ -29,94 +76,138 @@ import Layout from "../layouts/Layout.astro";
     </div>
   </section>
 
-  <!-- Contact -->
-  <section>
-    <h2 class="text-sm font-bold text-overlay1 uppercase tracking-widest mb-4">get in touch</h2>
-    <div class="flex flex-wrap gap-3">
-      <a
-        href="https://github.com/Pogo-Bash"
-        target="_blank"
-        rel="noopener"
-        class="inline-flex items-center gap-2 px-4 py-2 text-sm border border-surface1 rounded-lg text-subtext1 hover:text-text hover:border-mauve/50 transition-all duration-200"
-      >
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        github
-      </a>
-
-      <button
-        id="discord-btn"
-        class="discord-btn inline-flex items-center gap-2 px-4 py-2 text-sm border border-surface1 rounded-lg text-subtext1 hover:text-[#5865F2] hover:border-[#5865F2]/50 transition-all duration-200 cursor-pointer"
-      >
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
-        lx93
-      </button>
-
-      <a
-        href="mailto:swap@swapdoesbioandis-a.dev"
-        class="inline-flex items-center gap-2 px-4 py-2 text-sm border border-surface1 rounded-lg text-subtext1 hover:text-text hover:border-mauve/50 transition-all duration-200"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-        </svg>
-        swap@swapdoesbioandis-a.dev
-      </a>
+  <!-- Selected work -->
+  <section class="mx-auto max-w-6xl px-6 pb-8">
+    <div class="flex items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="kicker">selected work</p>
+        <h2 class="mt-3 font-display text-4xl md:text-5xl text-text">things i've built</h2>
+      </div>
+      <a href="/projects" class="hidden sm:inline font-mono text-sm text-overlay1 hover:text-mauve transition-colors">all projects →</a>
     </div>
 
-    <p id="discord-toast" class="mt-2 text-xs text-green opacity-0 transition-opacity duration-300">
-      copied to clipboard!
-    </p>
+    <div class="grid gap-6">
+      {featured.map((p, i) => (
+        <a
+          href={href(p)}
+          class="feature group relative grid gap-6 md:grid-cols-[1.1fr_1fr] items-center rounded-[2rem] border border-surface0 bg-base/60 p-6 md:p-10 overflow-hidden transition-all duration-300 hover:border-mauve/40 hover:-translate-y-0.5"
+        >
+          <div class:list={["relative", i % 2 ? "md:order-2" : ""]}>
+            {p.shot && i === 0 ? (
+              <figure class="relative">
+                <img
+                  src={p.shot.src}
+                  srcset={`${p.shot.srcSmall} 960w, ${p.shot.src} 1920w`}
+                  sizes="(min-width: 768px) 560px, 90vw"
+                  alt={p.shot.alt}
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full rounded-2xl border border-surface1/60 shadow-2xl shadow-black/40"
+                />
+                <div class="absolute -bottom-6 -right-4 w-28 md:w-36 drop-shadow-2xl transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-3deg]">
+                  <ObjectArt id={p.id} name={p.name} sizes="144px" />
+                </div>
+              </figure>
+            ) : (
+              <div class="mx-auto w-56 md:w-72 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-2deg]">
+                <ObjectArt id={p.id} name={p.name} />
+              </div>
+            )}
+          </div>
+          <div>
+            <p class="font-mono text-xs text-overlay0">{String(i + 1).padStart(2, "0")} / featured</p>
+            <h3 class="mt-2 font-display text-5xl md:text-6xl text-text group-hover:text-mauve transition-colors">{p.name}</h3>
+            <p class="mt-1 font-display italic text-xl text-subtext0">{p.tagline}</p>
+            <p class="mt-4 text-subtext1 leading-relaxed">{p.description}</p>
+            {p.facts && (
+              <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 font-mono text-xs">
+                {p.facts.map((f) => (
+                  <div class="border-l border-surface1 pl-3">
+                    <dt class="text-overlay0">{f.k}</dt>
+                    <dd class="text-text">{f.v}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <p class="mt-6 font-mono text-sm text-mauve">
+              {p.sections ? "read how it works →" : `${p.urlLabel} ↗`}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {rest.map((p) => (
+        <a
+          href={href(p)}
+          {...(p.sections ? {} : { target: "_blank", rel: "noopener" })}
+          class="group flex flex-col rounded-3xl border border-surface0 bg-base/40 p-6 transition-all duration-300 hover:border-mauve/40 hover:-translate-y-0.5"
+        >
+          <div class="w-32 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-3deg]">
+            <ObjectArt id={p.id} name={p.name} sizes="128px" />
+          </div>
+          <h3 class="mt-4 font-display text-3xl text-text group-hover:text-mauve transition-colors">{p.name}</h3>
+          <p class="font-display italic text-lg text-subtext0">{p.tagline}</p>
+          <p class="mt-3 text-sm text-subtext1 leading-relaxed flex-1">{p.description}</p>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {p.tech.map((t) => <span class="chip">{t}</span>)}
+          </div>
+        </a>
+      ))}
+    </div>
   </section>
 
-  <!-- Buttons -->
-  <section class="mt-16">
-    <div class="flex flex-wrap gap-1">
-      {[
-        { src: "javascript.gif", alt: "javascript" },
-        { src: "html5.png", alt: "html5" },
-        { src: "css.gif", alt: "css" },
-        { src: "discord.gif", alt: "discord" },
-        { src: "gnu-linux.gif", alt: "gnu/linux" },
-        { src: "www.gif", alt: "www" },
-        { src: "best_viewed_with_open_eyes.gif", alt: "best viewed with open eyes" },
-        { src: "button316.png", alt: "button 316" },
-        { src: "button479.png", alt: "button 479" },
-      ].map((btn) => (
-        <img
-          src={`/buttons/${btn.src}`}
-          alt={btn.alt}
-          width="88"
-          height="31"
-          loading="lazy"
-          class="image-rendering-pixelated"
-        />
-      ))}
-      <iframe
-        src="/buttons/claudecode.html"
-        title="Claude Code"
-        width="88"
-        height="31"
-        style="border:none; overflow:hidden; display:block;"
-        scrolling="no"
-        loading="lazy"
-      />
-      <iframe
-        src="/buttons/monster.html"
-        title="Monster Energy Ultra Rosa"
-        width="88"
-        height="31"
-        style="border:none; overflow:hidden; display:block;"
-        scrolling="no"
-        loading="lazy"
-      />
-      <iframe
-        src="/buttons/firefox.html"
-        title="Firefox"
-        width="88"
-        height="31"
-        style="border:none; overflow:hidden; display:block;"
-        scrolling="no"
-        loading="lazy"
-      />
+  <!-- Writing -->
+  {posts.length > 0 && (
+    <section class="mx-auto max-w-6xl px-6 py-16 md:py-20 grid gap-10 md:grid-cols-[14rem_1fr]">
+      <div>
+        <p class="kicker">writing</p>
+        <p class="mt-3 font-display text-3xl text-text">notes &amp; reports</p>
+        <a href="/blog" class="mt-3 inline-block font-mono text-sm text-overlay1 hover:text-mauve transition-colors">all posts →</a>
+      </div>
+      <ul class="divide-y divide-surface0/80 border-y border-surface0/80">
+        {posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.slug}`} class="group grid gap-2 sm:grid-cols-[8rem_1fr] py-5">
+              <time class="font-mono text-xs text-overlay0 pt-1">{fmt(post.data.date)}</time>
+              <span>
+                <span class="block font-display text-2xl leading-tight text-text group-hover:text-mauve transition-colors">{post.data.title}</span>
+                <span class="mt-1 block text-sm text-subtext0 leading-relaxed">{post.data.description}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- Contact -->
+  <section class="mx-auto max-w-6xl px-6 pb-24 pt-8">
+    <div class="relative overflow-hidden rounded-[2rem] border border-surface0 bg-gradient-to-br from-base to-mantle px-6 py-12 md:px-12 md:py-16">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-mauve/15 blur-3xl"></div>
+      <p class="kicker">get in touch</p>
+      <h2 class="mt-3 font-display text-5xl md:text-6xl text-text">say <em class="text-mauve">hi</em>.</h2>
+      <p class="mt-3 max-w-xl text-subtext1">
+        building something weird in wasm, or have a genome that needs querying? i'm easy to reach.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://github.com/Pogo-Bash" target="_blank" rel="noopener" class="btn">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          github
+        </a>
+        <button id="discord-btn" type="button" class="btn discord-btn hover:!text-[#5865F2] hover:!border-[#5865F2]/50">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></svg>
+          lx93
+        </button>
+        <a href="mailto:swap@swapdoesbioandis-a.dev" class="btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          swap@swapdoesbioandis-a.dev
+        </a>
+      </div>
+      <p id="discord-toast" class="mt-3 font-mono text-xs text-green opacity-0 transition-opacity duration-300" role="status" aria-live="polite"></p>
     </div>
   </section>
 </Layout>
@@ -127,6 +218,7 @@ import Layout from "../layouts/Layout.astro";
   btn?.addEventListener("click", async () => {
     await navigator.clipboard.writeText("lx93");
     if (toast) {
+      toast.textContent = "copied lx93 to clipboard!";
       toast.style.opacity = "1";
       setTimeout(() => { toast.style.opacity = "0"; }, 2000);
     }

@@ -1,0 +1,32 @@
+---
+// A project's clay object from the desk (public/art/obj-<id>-{320,640}.{avif,webp}).
+// Falls back to a soft monogram tile when the render isn't there yet.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { v } from "../data/art";
+
+interface Props { id: string; name: string; class?: string; eager?: boolean; sizes?: string }
+const { id, name, class: cls = "", eager = false, sizes = "(min-width: 768px) 320px, 60vw" } = Astro.props;
+const has = existsSync(join(process.cwd(), `public/art/obj-${id}-640.webp`));
+---
+
+{has ? (
+  <picture class={cls}>
+    <source type="image/avif" srcset={`/art/obj-${id}-320.avif${v} 320w, /art/obj-${id}-640.avif${v} 640w`} sizes={sizes} />
+    <img
+      src={`/art/obj-${id}-640.webp${v}`}
+      srcset={`/art/obj-${id}-320.webp${v} 320w, /art/obj-${id}-640.webp${v} 640w`}
+      sizes={sizes}
+      width="640"
+      height="640"
+      alt=""
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      class="w-full h-auto"
+    />
+  </picture>
+) : (
+  <div class:list={["aspect-square grid place-items-center rounded-3xl bg-gradient-to-br from-surface0/80 to-mantle", cls]} aria-hidden="true">
+    <span class="font-display italic text-5xl text-mauve/80">{name.slice(0, 2)}</span>
+  </div>
+)}

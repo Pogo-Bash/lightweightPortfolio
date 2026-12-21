@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { v } from "../data/art";
+
+const has = existsSync(join(process.cwd(), `public/art/404-1600.webp`));
+---
+
+<Layout title="404 — Swap" description="This page fell off the desk." wide>
+  <section class="mx-auto max-w-5xl px-6 pt-12 pb-24 text-center">
+    {has && (
+      <picture>
+        <source type="image/avif" srcset={`/art/404-800.avif${v} 800w, /art/404-1600.avif${v} 1600w`} sizes="(min-width: 1024px) 960px, 100vw" />
+        <img
+          src={`/art/404-1600.webp${v}`}
+          srcset={`/art/404-800.webp${v} 800w, /art/404-1600.webp${v} 1600w`}
+          sizes="(min-width: 1024px) 960px, 100vw"
+          width="1600"
+          height="1000"
+          alt="The clay cat sits on the edge of the desk, looking down at the little server it knocked onto the floor."
+          class="mx-auto w-full max-w-[960px]"
+        />
+      </picture>
+    )}
+    <p class="kicker mt-4">error 404</p>
+    <h1 class="mt-3 font-display text-6xl md:text-7xl text-text">
+      neko knocked this page <em class="text-mauve">off the desk</em>.
+    </h1>
+    <p class="mt-4 text-lg text-subtext1">it's not here. maybe it never was.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn !border-mauve/50 !text-mauve">← back to the desk</a>
+      <a href="/projects" class="btn">projects</a>
+      <a href="/blog" class="btn">blog</a>
+    </div>
+  </section>
+</Layout>

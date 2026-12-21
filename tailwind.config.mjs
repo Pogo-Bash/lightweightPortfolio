@@ -1,33 +1,26 @@
 /** @type {import('tailwindcss').Config} */
+
+// Catppuccin, as CSS variables (space-separated RGB) so Mocha and Latte share one set of class names.
+// Values live in src/styles/global.css (:root = Mocha, [data-theme="latte"] = Latte).
+const names = [
+  "base", "mantle", "crust",
+  "surface0", "surface1", "surface2",
+  "overlay0", "overlay1", "overlay2",
+  "text", "subtext0", "subtext1",
+  "mauve", "lavender", "blue", "sapphire", "sky", "teal", "green",
+  "yellow", "peach", "maroon", "red", "pink", "flamingo", "rosewater",
+];
+const colors = Object.fromEntries(names.map((n) => [n, `rgb(var(--ctp-${n}) / <alpha-value>)`]));
+
 export default {
   content: ["./src/**/*.{astro,html,js,md,mdx,ts}"],
   theme: {
     extend: {
-      colors: {
-        base: "#1e1e2e",
-        mantle: "#181825",
-        crust: "#11111b",
-        surface0: "#313244",
-        surface1: "#45475a",
-        surface2: "#585b70",
-        overlay0: "#6c7086",
-        overlay1: "#7f849c",
-        text: "#cdd6f4",
-        subtext0: "#a6adc8",
-        subtext1: "#bac2de",
-        mauve: "#cba6f7",
-        blue: "#89b4fa",
-        sapphire: "#74c7ec",
-        green: "#a6e3a1",
-        peach: "#fab387",
-        red: "#f38ba8",
-        flamingo: "#f2cdcd",
-        rosewater: "#f5e0dc",
-        lavender: "#b4befe",
-        teal: "#94e2d5",
-      },
+      colors,
       fontFamily: {
-        mono: ['"JetBrains Mono"', "monospace"],
+        display: ['"Instrument Serif"', "Georgia", "serif"],
+        sans: ['"Inter Variable"', "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        mono: ['"JetBrains Mono Variable"', '"JetBrains Mono"', "ui-monospace", "monospace"],
       },
     },
   },

@@ -1,0 +1,150 @@
+---
+// The Blender desk (art/desk/). Base render + one cut-out "lit" layer per object, cross-faded on hover/focus.
+import { v } from "../data/art";
+// Positions come from src/data/desk.json (written by art/desk/build_desk.py). Until it exists, a plain stage.
+const found = import.meta.glob("../data/desk.json", { eager: true, import: "default" });
+type Spot = { id: string; x: number; y: number; w: number; h: number; labelX?: number; labelY?: number };
+const desk = (Object.values(found)[0] ?? null) as { width: number; height: number; spots: Spot[] } | null;
+
+
+const info: Record<string, { label: string; sub: string; href?: string; ext?: boolean }> = {
+  rvwasm: { label: "rvwasm", sub: "linux in a browser tab", href: "/projects/rvwasm" },
+  codonsplice: { label: "codonsplice", sub: "an engine for genome queries", href: "/projects/codonsplice" },
+  spliceql: { label: "spliceql + cnvlens", sub: "the language, and what it's for", href: "/projects/spliceql" },
+  webp2p: { label: "webP2P", sub: "file sharing, no server", href: "/projects/webp2p" },
+  webacity: { label: "webacity-", sub: "audacity in the browser", href: "https://github.com/Pogo-Bash/webacity-", ext: true },
+  homelab: { label: "the homelab", sub: "it serves this page" },
+  monster: { label: "ultra rosa", sub: "load-bearing" },
+  neko: { label: "neko", sub: "the one chasing your cursor" },
+};
+---
+
+<div class="stage relative mx-auto w-full max-w-[1500px]" data-desk>
+  <!-- glow the desk sits in -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-[-10%] top-[-10%] bottom-[-5%] -z-10 bg-[radial-gradient(ellipse_55%_50%_at_45%_55%,rgb(203_166_247/0.16),transparent_70%),radial-gradient(ellipse_30%_30%_at_70%_60%,rgb(250_179_135/0.10),transparent_70%)]"></div>
+
+  {desk ? (
+    <div class="relative" style={`aspect-ratio: ${desk.width} / ${desk.height}`}>
+      <picture>
+        <source type="image/avif" srcset={`/art/desk-960.avif${v} 960w, /art/desk-1600.avif${v} 1600w, /art/desk-2560.avif${v} 2560w`} sizes="(min-width: 1500px) 1500px, 100vw" />
+        <img
+          src={`/art/desk-1600.webp${v}`}
+          srcset={`/art/desk-960.webp${v} 960w, /art/desk-1600.webp${v} 1600w, /art/desk-2560.webp${v} 2560w`}
+          sizes="(min-width: 1500px) 1500px, 100vw"
+          width={desk.width}
+          height={desk.height}
+          alt="A toy-clay desk at night: a CRT showing KDE Plasma, a petri dish with a DNA strand and scissors, a magnifying glass over a chromosome, two paper cups on a string, a cassette, a little server, a pink can and a sleeping cat."
+          class="absolute inset-0 w-full h-full select-none"
+          fetchpriority="high"
+          decoding="async"
+          draggable="false"
+        />
+      </picture>
+
+      {desk.spots.filter((s) => info[s.id]).map((s) => {
+        const i = info[s.id];
+        const Tag = i.href ? "a" : "button";
+        return (
+          <Tag
+            class="spot group absolute"
+            style={`left:${s.x}%;top:${s.y}%;width:${s.w}%;height:${s.h}%`}
+            data-id={s.id}
+            {...(i.href ? { href: i.href, ...(i.ext ? { target: "_blank", rel: "noopener" } : {}) } : { type: "button" })}
+            aria-label={`${i.label}: ${i.sub}`}
+          >
+            <picture class="hot">
+              <source type="image/avif" srcset={`/art/hot-${s.id}.avif${v}`} />
+              <img src={`/art/hot-${s.id}.webp${v}`} alt="" loading="lazy" decoding="async" draggable="false" />
+            </picture>
+            <span class="tag" aria-hidden="true">
+              <span class="text-mauve">{i.label}</span>
+              <span class="text-overlay1"> — {i.sub}</span>
+              {i.href && <span class="text-overlay0">{i.ext ? " ↗" : " →"}</span>}
+            </span>
+          </Tag>
+        );
+      })}
+    </div>
+  ) : (
+    <div class="relative aspect-[16/9] rounded-3xl border border-surface0 bg-base/50 grid place-items-center">
+      <p class="font-mono text-sm text-overlay0">the desk is still rendering…</p>
+    </div>
+  )}
+</div>
+
+<style>
+  .spot {
+    border-radius: 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hot {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.35s ease;
+    pointer-events: none;
+  }
+  .hot img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .spot:hover .hot,
+  .spot:focus-visible .hot,
+  .spot.is-on .hot {
+    opacity: 1;
+    transform: translateY(-1.5%);
+    filter: drop-shadow(0 0 18px rgb(203 166 247 / 0.45));
+  }
+  .tag {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    translate: -50% 4px;
+    white-space: nowrap;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgb(var(--ctp-surface1));
+    background: rgb(var(--ctp-crust) / 0.9);
+    backdrop-filter: blur(6px);
+    font-family: theme("fontFamily.mono");
+    font-size: 0.75rem;
+    line-height: 1.2;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, translate 0.25s ease;
+    z-index: 5;
+  }
+  .spot:hover .tag,
+  .spot:focus-visible .tag,
+  .spot.is-on .tag {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  .spot:focus-visible {
+    outline: 2px dashed rgb(var(--ctp-mauve) / 0.7);
+    outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    .tag { font-size: 0.6875rem; }
+  }
+</style>
+
+<script>
+  // touch: first tap lights an object and shows its label, a second tap follows the link
+  document.querySelectorAll<HTMLElement>("[data-desk] .spot").forEach((spot) => {
+    spot.addEventListener("click", (e) => {
+      if (!matchMedia("(hover: none)").matches) return;
+      if (!spot.classList.contains("is-on")) {
+        e.preventDefault();
+        document.querySelectorAll(".spot.is-on").forEach((o) => o.classList.remove("is-on"));
+        spot.classList.add("is-on");
+      }
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest(".spot")) {
+      document.querySelectorAll(".spot.is-on").forEach((o) => o.classList.remove("is-on"));
+    }
+  });
+</script>

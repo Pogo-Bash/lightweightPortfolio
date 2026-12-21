@@ -1,0 +1,105 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ObjectArt from "../../components/ObjectArt.astro";
+import { projects, type Project } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.filter((p) => p.sections).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Project };
+const i = projects.indexOf(p);
+const others = projects.filter((o) => o !== p && o.sections);
+const next = others[(others.findIndex((o) => projects.indexOf(o) > i) + others.length) % others.length] ?? others[0];
+---
+
+<Layout title={`${p.name} — Swap`} description={`${p.name}: ${p.tagline}. ${p.description}`} wide>
+  <article class="mx-auto max-w-6xl px-6 pt-14 pb-24">
+    <a href="/projects" class="font-mono text-sm text-overlay1 hover:text-mauve transition-colors">← all projects</a>
+
+    <header class="mt-8 grid gap-8 md:grid-cols-[1fr_18rem] md:items-end">
+      <div>
+        <p class="kicker">project {String(i + 1).padStart(2, "0")}</p>
+        <h1 class="mt-3 font-display text-6xl md:text-8xl leading-[0.95] text-text">{p.name}</h1>
+        <p class="mt-3 font-display italic text-2xl md:text-3xl text-mauve">{p.tagline}</p>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-subtext1">{p.description}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={p.url} target="_blank" rel="noopener" class="btn !border-mauve/50 !text-mauve hover:!bg-mauve/10">{p.urlLabel} ↗</a>
+          {p.repo && p.repo !== p.url && (
+            <a href={p.repo} target="_blank" rel="noopener" class="btn">{p.repo.replace("https://github.com/", "")} ↗</a>
+          )}
+        </div>
+      </div>
+      <div class="mx-auto w-56 md:w-full">
+        <ObjectArt id={p.id} name={p.name} eager sizes="(min-width: 768px) 288px, 224px" />
+      </div>
+    </header>
+
+    {p.facts && (
+      <dl class="mt-12 grid grid-cols-2 md:grid-cols-[repeat(var(--n),minmax(0,1fr))] gap-px overflow-hidden rounded-2xl border border-surface0 bg-surface0 font-mono" style={`--n:${p.facts.length}`}>
+        {p.facts.map((f) => (
+          <div class="bg-base px-5 py-4">
+            <dt class="text-[0.6875rem] uppercase tracking-widest text-overlay0">{f.k}</dt>
+            <dd class="mt-1 text-text">{f.v}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {p.shot && (
+      <figure class="mt-12">
+        <img
+          src={p.shot.src}
+          srcset={p.shot.srcSmall ? `${p.shot.srcSmall} 960w, ${p.shot.src} 1920w` : undefined}
+          sizes="(min-width: 1152px) 1104px, 100vw"
+          alt={p.shot.alt}
+          width="1920"
+          height="1080"
+          decoding="async"
+          class="w-full rounded-2xl border border-surface1/60 shadow-2xl shadow-black/40"
+        />
+        {p.shot.caption && <figcaption class="mt-3 font-mono text-xs text-overlay0">{p.shot.caption}</figcaption>}
+      </figure>
+    )}
+
+    <div class="mt-16 grid gap-14">
+      {p.sections!.map((s) => (
+        <section class="grid gap-6 md:grid-cols-[14rem_1fr]">
+          <h2 class="font-display text-3xl text-text">{s.heading}</h2>
+          <div class="max-w-3xl space-y-4">
+            {s.body?.map((b) => <p class="text-lg leading-relaxed text-subtext1">{b}</p>)}
+            {s.code && (
+              <pre class="overflow-x-auto rounded-2xl border border-surface0 bg-mantle/80 p-5 font-mono text-[0.8125rem] leading-relaxed text-subtext1"><code>{s.code}</code></pre>
+            )}
+            {s.bullets && (
+              <ul class="space-y-3">
+                {s.bullets.map((b) => (
+                  <li class="relative pl-6 text-subtext1 leading-relaxed">
+                    <span class="absolute left-0 top-0 font-mono text-mauve" aria-hidden="true">›</span>{b}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="mt-16 flex flex-wrap gap-1.5">
+      {p.tech.map((t) => <span class="chip">{t}</span>)}
+    </div>
+
+    {next && (
+      <a href={`/projects/${next.id}`} class="group mt-20 flex items-center justify-between gap-6 rounded-3xl border border-surface0 bg-base/40 p-6 md:p-8 hover:border-mauve/40 transition-colors">
+        <div>
+          <p class="font-mono text-xs text-overlay0">next project</p>
+          <p class="mt-1 font-display text-4xl text-text group-hover:text-mauve transition-colors">{next.name}</p>
+          <p class="font-display italic text-lg text-subtext0">{next.tagline}</p>
+        </div>
+        <div class="w-24 md:w-32 shrink-0 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-3deg]">
+          <ObjectArt id={next.id} name={next.name} sizes="128px" />
+        </div>
+      </a>
+    )}
+  </article>
+</Layout>
