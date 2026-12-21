@@ -8,4 +8,5 @@ dist/
 
 # desk art: Blender masters and the converter's deps
 art/desk/out/
+art/mocha/out/
 tools/node_modules/

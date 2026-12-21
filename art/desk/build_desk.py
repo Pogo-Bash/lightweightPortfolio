@@ -8,7 +8,7 @@ and renders the shots:
                   out/hot-<id>.png (same camera, every other object a holdout, a little brighter,
                   cropped to its alpha box + 8 px), out/hotspots.json and src/data/desk.json
   --shot objects  out/obj-<id>.png (1200x1200 RGBA): rvwasm, codonsplice, webp2p, webacity, spliceql
-  --shot 404      out/404.png (1600x1000 RGBA): neko has knocked the server off the desk
+  --shot 404      out/404.png (1600x1000 RGBA): mocha (the cat) has knocked the server off the desk
   --shot og       out/og.png (1200x630 opaque): the hero on crust with a soft mauve glow (from desk.png)
   --shot contact  out/contact-sheet.png (everything in out/)
   --shot all      all of the above (also a comma list: hero,og)
@@ -64,7 +64,7 @@ OUT = os.path.join(HERE, "out")
 os.makedirs(OUT, exist_ok=True)
 random.seed(7)
 
-HOTSPOTS = ["rvwasm", "codonsplice", "spliceql", "webp2p", "webacity", "homelab", "monster", "neko"]
+HOTSPOTS = ["rvwasm", "codonsplice", "spliceql", "webp2p", "webacity", "homelab", "monster", "mocha"]
 PORTRAITS = ["rvwasm", "codonsplice", "webp2p", "webacity", "spliceql"]
 HERO_W, HERO_H = 2560, 1440
 TIMINGS = {}
@@ -644,7 +644,7 @@ def build_keyboard():
     rbox("kb_space", (0.36, ks, 0.028), (0.0, 0.105 - 4 * pitch + 0.004, 0.058), key, bevel=0.011)
 
 
-def build_neko_curled():
+def build_mocha_curled():
     fur = clay("rosewater", rough=0.62, sss=0.12)
     pinkm = clay("flamingo", rough=0.6, sss=0.1)
     nose = clay("red", rough=0.5)
@@ -673,7 +673,7 @@ def build_neko_curled():
         ball(f"neko_paw{s}", (hx + s * 0.06, hy - 0.11, 0.035), 0.04, fur, scale=(1.0, 1.5, 0.7))
 
 
-def build_neko_sitting():
+def build_mocha_sitting():
     fur = clay("rosewater", rough=0.62, sss=0.12)
     pinkm = clay("flamingo", rough=0.6, sss=0.1)
     dark = clay("crust", rough=0.35)
@@ -1019,7 +1019,7 @@ LAYOUT = {
     "desk":        dict(loc=(0, 0, 0)),
     "rvwasm":      dict(loc=(-0.78, 0.45, 0.0), rz=12),
     "keyboard":    dict(loc=(-0.6, -0.28, 0.012), rz=10),
-    "neko":        dict(loc=(-1.22, -0.02, 0.012), rz=25, scale=1.2),
+    "mocha":       dict(loc=(-1.22, -0.02, 0.012), rz=25, scale=1.2),
     "codonsplice": dict(loc=(0.32, -0.55, 0.0), rz=-20, scale=1.15),
     "spliceql":    dict(loc=(-1.68, -0.72, 0.0), rz=16, scale=1.3),
     "webp2p":      dict(loc=(1.7, -0.14, 0.0), rz=30),
@@ -1060,14 +1060,14 @@ def build_scene(shot="hero"):
         with Group("homelab", loc=(2.75, -0.5, FLOOR_Z + 0.21),
                    rot=(math.radians(8), math.radians(90), math.radians(28))):
             build_server(red_led=True)
-        with Group("neko", loc=(2.0, -0.7, 0.0), rz=72, scale=1.45):
-            build_neko_sitting()
+        with Group("mocha", loc=(2.0, -0.7, 0.0), rz=72, scale=1.45):
+            build_mocha_sitting()
         build_404_extras()
     else:
         with Group("homelab", **LAYOUT["homelab"]):
             build_server()
-        with Group("neko", **LAYOUT["neko"]):
-            build_neko_curled()
+        with Group("mocha", **LAYOUT["mocha"]):
+            build_mocha_curled()
     build_rig(shot)
 
 

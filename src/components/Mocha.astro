@@ -1,6 +1,7 @@
 ---
 // mocha: the clay cat from the desk, chasing the cursor. Frames are rendered in Blender
-// (art/mocha/build_mocha.py → public/art/mocha-sheet.{avif,webp}): 4 columns x 11 rows of 96 px frames,
+// (art/mocha/build_mocha.py → public/art/mocha-sheet.{avif,webp}): 4 columns x 11 rows of 96 px frames
+// (feet baseline at y 79.7 of 96, i.e. 40 px at the shown size),
 // shown at 48 px.
 //   rows 0-7  run N, NE, E, SE, S, SW, W, NW (4 frames each)
 //   row 8     sit, blink, yawn, alert
@@ -82,7 +83,7 @@ const has = existsSync(join(process.cwd(), "public/art/mocha-sheet.webp"));
     const set = (s: typeof state) => { if (state !== s) { state = s; t = 0; } };
     const draw = (row: number, col: number) => {
       el.style.backgroundPosition = `${-col * SIZE}px ${-row * SIZE}px`;
-      el.style.transform = `translate(${Math.round(x - SIZE / 2)}px, ${Math.round(y - SIZE + 6)}px)`;
+      el.style.transform = `translate(${Math.round(x - SIZE / 2)}px, ${Math.round(y - 40)}px)`;
     };
     const show = (f: Frame) => draw(F[f][0], F[f][1]);
 

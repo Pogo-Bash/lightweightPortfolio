@@ -34,7 +34,7 @@ Flags:
 | Master (`art/desk/out/`) | Size | Web files |
 |---|---|---|
 | `desk.png` | 2560x1440 RGBA, transparent | `public/art/desk-{960,1600,2560}.{avif,webp}` |
-| `hot-<id>.png` (8: rvwasm, codonsplice, spliceql, webp2p, webacity, homelab, monster, neko) | its crop at 2560 | `public/art/hot-<id>.{avif,webp}`, crop x 1600/2560 |
+| `hot-<id>.png` (8: rvwasm, codonsplice, spliceql, webp2p, webacity, homelab, monster, mocha) | its crop at 2560 | `public/art/hot-<id>.{avif,webp}`, crop x 1600/2560 |
 | `hotspots.json` | crops in px + the desk.json data | `src/data/desk.json` (written by the hero shot) |
 | `obj-<id>.png` (rvwasm, codonsplice, webp2p, webacity, spliceql) | 1200x1200 RGBA | `public/art/obj-<id>-{320,640}.{avif,webp}` |
 | `404.png` | 1600x1000 RGBA | `public/art/404-{800,1600}.{avif,webp}` |
@@ -47,7 +47,7 @@ Flags:
   `Group(id, loc, rz, scale)`: a collection named after the id under one empty. `LAYOUT` in the script
   holds every placement. Non-hotspots (keyboard, lamp, mug, plant) are in the `props` collection.
 - **Look.** Every mesh gets a 3-4 segment angle-limited bevel with harden normals; clay is Principled,
-  roughness ~0.6, subsurface weight 0.03-0.35 (agar and neko the most). Lights: the lamp spot (peach,
+  roughness ~0.6, subsurface weight 0.03-0.35 (agar and the cat the most). Lights: the lamp spot (peach,
   600 W, the warm pool), a mauve area rim from behind-left, a dim lavender fill and top light from the
   camera side (invisible to glossy, so the CRT glass stays dark), a blue area light in front of the CRT
   screen, a small teal point at the server LEDs. World mantle at 1.0 (barely any light). View transform
@@ -67,7 +67,7 @@ Flags:
   azimuth, 4 degrees higher, 60 mm, distance and shift iterated until the object's projected vertices fill
   75 % of the frame.
 - **404.** The same desk with legs and a floor slab, the front props hidden; the server lies on its side
-  on a mauve rug (one LED red), a cable with a lavender plug dangles over the desk edge, a sitting neko on
+  on a mauve rug (one LED red), a cable with a lavender plug dangles over the desk edge, a sitting mocha (the cat) on
   the edge looks down. Transparent background.
 - **OG.** Composed in numpy from `desk.png`: crust, a soft mauve and a small peach radial glow, the hero
   (its right/bottom edge, where the desk runs out of frame, faded out) fitted to 94 x 92 %.
@@ -87,7 +87,7 @@ Web (AVIF q60 / WebP q82, effort 6; nothing needed stepping down):
 - `desk-1600.avif` 50.1 KB (budget 140); desk-1600 + all hover AVIFs 99.2 KB (budget 350).
 - desk AVIF 960/1600/2560: 27.6 / 50.1 / 71.2 KB; WebP 40.0 / 71.9 / 120.2 KB.
 - hover AVIF: rvwasm 10.8, codonsplice 9.7, spliceql 7.2, webp2p 4.5, webacity 3.2, homelab 5.3,
-  monster 2.5, neko 6.0 KB.
+  monster 2.5, mocha 6.0 KB.
 - portraits 640 AVIF: 5.0-16.7 KB; 404-1600.avif 28.7 KB; og.jpg 47.4 KB.
 
 ## Decisions and caveats
@@ -98,6 +98,6 @@ Web (AVIF q60 / WebP q82, effort 6; nothing needed stepping down):
 - The homelab server is on the desk (right end), not under it: the desk is a floating slab.
 - No shadow catcher under the hero desk: its shadow ran off the frame edges as a hard cut. The desk does
   run off the right edge and the bottom-right corner (3/4 view of a long desk); nothing important is there.
-- Hotspot rects overlap a little where objects do: neko's rect clips the CRT foot and the top of the
-  magnifier, webp2p's top clips the server's bottom. Spots are listed back to front-ish; neko is last.
+- Hotspot rects overlap a little where objects do: mocha's rect clips the CRT foot and the top of the
+  magnifier, webp2p's top clips the server's bottom. Spots are listed back to front-ish; mocha is last.
 - The can has no logo or text: pink body, a red and a rosewater band, silver lid and tab.
